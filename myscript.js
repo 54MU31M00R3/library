@@ -56,7 +56,7 @@ class Library {
             card.appendChild(deleteBtn);
     
             deleteBtn.addEventListener("click", () => {
-                this.deleteBook(book.id)
+                Library.deleteBook(book.id)
             });
     
             const readBtn = document.createElement("button");
@@ -79,7 +79,7 @@ class Library {
         });
     }
 
-    deleteBook(id) {
+    static deleteBook(id) {
         Library.existingBooks = Library.existingBooks.filter((book) => {
             return id !== book.id;
         });
@@ -110,7 +110,9 @@ class Library {
         const titleInput = document.createElement("input");
         titleInput.type="text";
         titleInput.className="book-form-input";
-        titleInput.name="title"
+        titleInput.name="title";
+        titleInput.setAttribute('required', '');
+        console.log(titleInput.required)
     
         const titleLabel = document.createElement("label");
         titleLabel.for="title";
@@ -123,6 +125,7 @@ class Library {
         authorInput.type="text";
         authorInput.className="book-form-input";
         authorInput.name="author";
+        authorInput.setAttribute('required', '');
     
         const authorLabel = document.createElement("label");
         authorLabel.for="author";
@@ -135,6 +138,7 @@ class Library {
         pagesInput.type="text";
         pagesInput.className="book-form-input"
         pagesInput.name="pages";
+        pagesInput.setAttribute('required', '');
     
         const pagesLabel = document.createElement("label");
         pagesLabel.for="pages";
@@ -147,6 +151,7 @@ class Library {
         readInput.type="text";
         readInput.className="book-form-input";
         readInput.name="read";
+        readInput.setAttribute('required', '');
     
         const readLabel = document.createElement("label");
         readLabel.for="read";
@@ -156,13 +161,13 @@ class Library {
         bookForm.appendChild(readInput);
     
         const addBookBtn = document.createElement("button");
-        addBookBtn.type = "button";
+        addBookBtn.type = "submit";
         addBookBtn.textContent="Submit"
         addBookBtn.className = "book-form-button";
     
         bookForm.appendChild(addBookBtn);
         
-        addBookBtn.addEventListener("click", () => {
+        addBookBtn.addEventListener("submit", () => {
             console.log(Library.existingBooks)
             Library.existingBooks.push(new Book(titleInput.value, authorInput.value, pagesInput.value, readInput.value));
         
